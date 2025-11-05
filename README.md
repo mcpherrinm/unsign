@@ -27,4 +27,22 @@ to take a TBSCertificate, and debugging tools to print human-readable representa
 Because PEM is a useful way to ascii-ify a DER encoded certificate and store some context on what the heck it is, I
 propose using the common PEM type “UNSIGNED CERTIFICATE” for storing a TBSCertificate in PEM.
 
+For DER, I suggest using the .tbs file extension.
+
 This repository contains a tool, `unsign`, which converts a regular certificate PEM file into an UNSIGNED CERTIFICATE.
+
+# Usage
+
+The tool takes positional arguments as input files:
+
+Usage:
+```
+unsign [--format=pem|der] [--output=pem|der] <certificate-file> [certificate-file ...]
+```
+
+Flags:
+```
+   --format=[der|pem]  Input format to read. Defaults to PEM if not specified
+   --output=[der|pem]  Output format to write. Defaults to PEM if not specified
+```
+
